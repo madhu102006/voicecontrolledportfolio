@@ -1,4 +1,4 @@
-import React, { useState } from 'react'; // Make sure to import useState
+import { useState } from 'react';
 import { ArrowUpRight, Github, Calendar, Tag } from 'lucide-react';
 import { Carousel } from 'react-responsive-carousel';
 import "react-responsive-carousel/lib/styles/carousel.min.css";
@@ -7,13 +7,28 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
+// Define interfaces for type safety
+interface Slide {
+  src: string;
+}
+
+interface Project {
+  title: string;
+  description: string;
+  image: string[];
+  technologies: string[];
+  githubUrl?: string;
+  Checkitouthere?: string;
+  date: string;
+}
+
 const Projects = () => {
   // --- STEP 2: Add state to manage the lightbox ---
   const [open, setOpen] = useState(false);
-  const [slides, setSlides] = useState([]);
+  const [slides, setSlides] = useState<Slide[]>([]);
   const [index, setIndex] = useState(0);
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: "Smart-bin & Smart-attachment Projects",
       description: "A web-based IoT system that uses sensors to capture live environmental data (like bin level and temperature) and displays it on a real-time dashboard for remote monitoring. These are 2 projects which I have done in my internship at Sorty-X, a startup company.",
@@ -25,7 +40,7 @@ const Projects = () => {
     {
       title: "Water-Monitoring Web App",
       description: "A collaborative project management tool with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      image: ["/image3.png", "/image4.png","/image5.png"],
+      image: ["/image3.png", "/image4.png", "/image5.png"],
       technologies: ["Node.js", "TypeScript", "Firebase", "Sensors"],
       Checkitouthere: "https://lnkd.in/gBZJ8DAz",
       githubUrl: "#",
@@ -42,12 +57,12 @@ const Projects = () => {
   ];
 
   // --- STEP 3: Create a function to open the lightbox ---
-  const openLightbox = (projectImages, imageIndex) => {
+  const openLightbox = (projectImages: string[] | string, imageIndex: number) => {
     // If projectImages is not an array, make it one
     const imageArray = Array.isArray(projectImages) ? projectImages : [projectImages];
     
     // Create the slides array for the lightbox
-    const imageSlides = imageArray.map(imgSrc => ({ src: imgSrc }));
+    const imageSlides = imageArray.map((imgSrc: string) => ({ src: imgSrc }));
     
     setSlides(imageSlides);
     setIndex(imageIndex);
@@ -71,7 +86,7 @@ const Projects = () => {
                 key={projectIndex}
                 className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
               >
-                <div className="relative overflow-hidden cursor-pointer"> {/* Add cursor-pointer */}
+                <div className="relative overflow-hidden cursor-pointer">
                   {Array.isArray(project.image) ? (
                     <Carousel
                       showThumbs={false}
@@ -80,7 +95,6 @@ const Projects = () => {
                       autoPlay={true}
                       interval={3000}
                       className="project-carousel"
-                      // --- STEP 4: Add onClick to the carousel items ---
                       onClickItem={(imageIndex) => openLightbox(project.image, imageIndex)}
                     >
                       {project.image.map((imgSrc, imgIndex) => (
@@ -94,7 +108,6 @@ const Projects = () => {
                       src={project.image}
                       alt={project.title}
                       className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
-                      // --- STEP 4: Add onClick to single images ---
                       onClick={() => openLightbox(project.image, 0)}
                     />
                   )}
@@ -107,7 +120,6 @@ const Projects = () => {
                 </div>
 
                 <div className="p-6 flex flex-col flex-grow">
-                  {/* ... rest of your card content ... */}
                   <h3 className="text-xl font-semibold text-gray-800 mb-3">
                     {project.title}
                   </h3>

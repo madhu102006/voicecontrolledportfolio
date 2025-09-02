@@ -4,7 +4,8 @@ import { Github, Linkedin, Mail, Download } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-100 relative overflow-hidden">
+    // 👇 Changed id from "home" → "hero" for voice navigation consistency
+    <section id="hero" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-100 relative overflow-hidden">
       {/* Background Animation */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-20 w-72 h-72 bg-emerald-200 rounded-full opacity-20 animate-pulse"></div>
@@ -43,9 +44,8 @@ const Hero = () => {
             >
               <Linkedin className="w-6 h-6 text-emerald-600" />
             </a>
-            {/* --- SUGGESTION: Use a mailto link --- */}
             <a
-              href="mailto:your.email@example.com" // <-- Replace with your email
+              href="mailto:your.email@example.com" // <-- Replace with your real email
               className="p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <Mail className="w-6 h-6 text-red-500" />
@@ -60,7 +60,6 @@ const Hero = () => {
               Get In Touch
             </button>
             
-            {/* --- FIXED: This is the correct structure --- */}
             <a
               href="/resume.pdf"
               target="_blank"

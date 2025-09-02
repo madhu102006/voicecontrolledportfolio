@@ -26,7 +26,8 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-white">
+    // 👇👇 Added id="about" here for voice navigation
+    <section id="about" className="py-20 bg-white">  
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
@@ -47,7 +48,7 @@ const About = () => {
             <p className="text-gray-600 leading-relaxed">
             I follow clean coding principles, emphasize scalability, and continuously explore new tools. Each project reflects thoughtful design and attention to detail.
             I'm active in the open-source community and stay aligned with modern front-end practices to create polished, adaptable solutions.
-            Open to new opportunities and collaborations — let’s build something impactful together.
+            Open to new opportunities and collaborations — let's build something impactful together.
             </p>
           </div>
 
